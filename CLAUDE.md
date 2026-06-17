@@ -1,13 +1,13 @@
 # From101.ai — Website
 
-You are in **website mode**. This folder (`docs/`, inside the `from101-core` repo) contains the From101.ai marketing website — a static site whose only job is to get visitors to book a discovery call. It is served via GitHub Pages at `https://luissacouto.github.io/from101-core/`.
+You are in the **from101-website** repo — the From101.ai marketing website. A static site whose only job is to get visitors to book a discovery call. Served via GitHub Pages at `https://luissacouto.github.io/from101-website/`. Production domain: `from101.ai` (not yet pointed here).
 
 ## Read These First
 
 Before writing any code or copy, read:
-- `Website-Spec.md` (this folder) — the full implementation spec: page structure, section-by-section content direction, what's explicitly excluded and why
-- `Design-System.md` (this folder) — colors, typography, logo mark, component patterns, and motion decisions from the MVP; carry these into the website for visual consistency
-- `../strategy/Strategy.md` — company identity and messaging, so copy is accurate and on-brand
+- `Website-Spec.md` (this repo) — full implementation spec: page structure, section-by-section content direction, what's explicitly excluded and why
+- `Design-System.md` (this repo) — colors, typography, logo mark, component patterns, and motion decisions
+- For company strategy and messaging context, the source of truth is `from101-core` (a separate private repo). Ask the user to paste in the relevant section, or open Claude from the parent `From101/` directory to access both repos.
 
 ## What This Site Is
 
