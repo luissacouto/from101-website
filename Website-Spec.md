@@ -82,7 +82,7 @@ Do not describe Tier 3 (technical-for-technical). It's not our audience.
 - Our platform works with real AI tools, not sandboxed simulations
 - Independent academic research on AI literacy informs our curriculum design (cite papers without linking to QU or positioning as company research)
 - Short founder bios (photos, names, one-line credentials — professor + entrepreneur, not just one or the other)
-- **Note on Luis:** Use a placeholder name for Luis until his green card is issued (all bio content is true — background, role, credentials — just swap the name). Update to his real name once he can appear publicly. Guido appears under his real name.
+- **Note on Luis:** Luis's bio currently uses a placeholder name. All credentials and content are accurate. Contact the team for the real name — it will be updated in due course.
 
 **Tone:** Educators, not vendors. Warm but authoritative.
 
@@ -109,7 +109,7 @@ Do not describe Tier 3 (technical-for-technical). It's not our audience.
 - CTA copy: "Let's talk about your team" or "Book a 20-minute call"
 - No calendly embed required (Guido follows up manually is fine for now)
 - Reassurance line: "No pitch deck. Just a conversation."
-- **Form submission:** Use [Formspree](https://formspree.io) — static-site friendly, no backend needed. Current destination: `sacouto.luis@gmail.com`. Future: swap to `hello@from101.ai` once email is set up (one-line change in the Formspree dashboard, no code change needed).
+- **Form submission:** Use [Formspree](https://formspree.io) — static-site friendly, no backend needed. Destination email configured in Formspree dashboard; swap to `hello@from101.ai` once that address is active (no code change needed).
 
 ---
 
@@ -144,7 +144,6 @@ Do not describe Tier 3 (technical-for-technical). It's not our audience.
 ## Domain & Hosting
 
 - Primary domain: **from101.ai**
-- from101.com is for sale at $995 — acquire after first revenue, then redirect to from101.ai or swap primary
 - SSL via Hostinger (standard on their plans)
 - No subdomain needed for v1 (platform lives elsewhere when built)
 
