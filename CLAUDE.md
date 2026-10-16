@@ -1,75 +1,41 @@
-# From101.ai — Website
+# From101 Website
 
-This is the **from101-website** repo — the From101.ai marketing website. A static site whose only job is to get visitors to book a discovery call.
+The From101 marketing site. Its job: get a buyer to book a 30-minute call, or, if they aren't ready, download the "Spot Your First Automation" worksheet.
 
-- **Live (GitHub Pages):** `https://luissacouto.github.io/from101-website/`
-- **Production domain:** `from101.ai` (not yet pointed here)
+- **Live (GitHub Pages):** https://luissacouto.github.io/from101-website/ (deploys from `main`, repo root)
+- **Custom domain:** not set yet. When it is, add a `CNAME` file and update the contact URL in the sales deck and worksheet.
 
----
+## Source of truth for copy
 
-## The Three-Repo Structure
+`From101 Website Copy.md` in the From101 folder (one level up). The site follows it section by section. Change copy there first, then here.
 
-| Repo | Visibility | Purpose |
-|---|---|---|
-| `from101-core` | Private | Strategy, product specs, course design, conversation history |
-| `from101-mvp` | Private | Chrome extension + Python backend |
-| `from101-website` | **Public** | This repo — marketing site only |
+## Structure
 
-**Workflow:** Specs and copy decisions are drafted in `from101-core`. Once agreed, they are moved here and implemented. Open a Claude session in `from101-website` to work on the site. Open a Claude session in `from101-core` to work on strategy or copy — it can fetch the current site via raw GitHub URLs.
+| Path | Page |
+| --- | --- |
+| `index.html` | Home: the full story, ending in "Book a call" |
+| `method/` | The 5S method in depth |
+| `program/` | What a company buys: timeline, weekly support, showcase |
+| `about/` | Guido and Luis |
+| `faq/` | Objections from IT, L&D and managers |
+| `contact/` | Call-request form (the deck's "[website]/contact") |
+| `worksheet/` | Email-gated download of the worksheet PDF |
+| `assets/style.css` | All styles; tokens at the top |
+| `assets/site.js` | Mobile menu and Formspree form handling |
+| `assets/spot-your-first-automation.pdf` | The lead-magnet worksheet |
 
----
+Every page repeats the same header and footer. Links are relative (`../method/`) so the site works under the `/from101-website/` path and on a custom domain.
 
-## Read These First
+## Design
 
-Before writing any code or copy, read:
-- `Website-Spec.md` (this repo) — full implementation spec: page structure, section-by-section content direction, what's explicitly excluded and why
-- `Design-System.md` (this repo) — colors, typography, logo mark, component patterns, and motion decisions
+Matches the sales deck: navy `#14213D`, warm paper `#F7F5F0`, sand `#ECE6DA`, orange accent `#E07A3F` (use `#B85A24` for orange text on light backgrounds). Headings in Source Serif 4, body in IBM Plex Sans. Solve, the one technical step, is always highlighted in navy.
 
-For company strategy and messaging context, the source of truth is `from101-core` (private). Ask the user to paste in the relevant section if needed.
+## Forms
 
----
+Both forms post to Formspree endpoint `xbdeqwop` via fetch, and a hidden `form` field ("Call request" or "Worksheet download") tells them apart. To split them into two Formspree forms, create a second form and change the `action` on `worksheet/index.html`.
 
-## What This Site Is
+The worksheet gate is soft: the PDF sits at a public URL. That's fine for a lead magnet.
 
-A pure marketing site. No e-commerce, no login, no LMS, no payments.
+## Not on the site
 
-**One job:** Get the visitor to fill in the contact form and book a discovery call.
-
-**Primary audience:** HR or L&D decision-makers at companies with 50–250 employees who have bought AI subscriptions (OpenAI, Anthropic, Copilot) but have low employee adoption.
-
-**Tone:** Educators, not vendors. Confident, direct, no jargon. Two real people with 40+ years of teaching experience — let that show.
-
----
-
-## Tech Stack
-
-- Static site — HTML, CSS, JS only
-- No framework (vanilla)
-- Hosted on Guido's Hostinger server via FTP (production); GitHub Pages for previews and inner-circle sharing
-
----
-
-## Contact Form
-
-The form uses [Formspree](https://formspree.io). The endpoint is already wired into the `action` attribute in `index.html`. To change the destination email, update it in the Formspree dashboard — no code change needed.
-
----
-
-## What the Site Does NOT Include
-
-No pricing · No user accounts · No payments · No waitlist · No blog (yet) · No chatbot · No LMS
-
----
-
-## Page Sections (in order)
-
-1. Hero — problem statement + CTA to contact form
-2. The Problem — why existing training fails
-3. Our Solution — three-part offering (live sessions + platform + training wheels)
-4. What We Teach — three program tiers
-5. The Platform — browser extension mockup and feature callouts
-6. Why From101 — founder credentials, academic research, real tools not simulations
-7. How It Works — the four-step process
-8. Contact / CTA — the form
-
-Full copy direction for each section is in `Website-Spec.md`.
+No pricing, no logins, no payments, no blog. From101Office is not named; the follow-on is described only as "a dedicated engagement and platform."
